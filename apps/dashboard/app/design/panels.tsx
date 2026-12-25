@@ -1,6 +1,6 @@
 'use client';
 import {
-  COLOUR_ROLES, FONT_FAMILIES, FONT_STEPS, KIND_ICON, blankNode, flatten,
+  COLOUR_ROLES, FONT_FAMILIES, FONT_STEPS, KIND_ICON, flatten,
   type Colour, type FieldDef, type FontFamily, type FontSpec, type FrameNode, type LayoutNode,
   type NodeKind, type Paint, type Size, type TextNode, type TextSource,
 } from './doc-model.ts';

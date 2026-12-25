@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
-import { sql, eq, type Table } from 'drizzle-orm';
+import { sql, type Table } from 'drizzle-orm';
 import { Store, STORE_KEYS } from './store.ts';
 import * as schema from './schema.ts';
 

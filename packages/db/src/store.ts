@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, renameSync } from '
 import { dirname, resolve } from 'node:path';
 import type {
   AccountRow, ClaimRow, CompositionRow, DecisionRow, EventRow, ItemRow, LlmCacheRow,
-  ModelUsageRow, PostRow, PostStatus, ReviewRow, SessionRow, SourceRow,
+  ModelUsageRow, PostRow, ReviewRow, SessionRow, SourceRow,
 } from './types.ts';
 
 export const id = () => randomUUID();

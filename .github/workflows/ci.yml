@@ -1,5 +1,11 @@
 name: newsroom
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -11,9 +17,15 @@ jobs:
           version: 9.15.9
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      # Fails in seconds when fixtures/passing.json is stale, before the slow
+      # render matrix. Must run before `golden --update` rewrites that file.
+      - run: pnpm test:unit
       - run: pnpm --filter @newsroom/dashboard build
-      - run: pnpm golden
-      - run: pnpm test
+      # Golden PNGs are gitignored, so there is no baseline to diff against here.
+      # This proves every layout still renders and certifies on Linux; pixel
+      # drift is checked locally against fixtures/goldens.
+      - run: pnpm golden --update
+      - run: pnpm exec vitest run tests/golden.test.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
